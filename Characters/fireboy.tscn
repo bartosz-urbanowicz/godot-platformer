@@ -1,0 +1,62 @@
+[gd_scene load_steps=9 format=3 uid="uid://bqfxytn1504jt"]
+
+[ext_resource type="Texture2D" uid="uid://dv5p16kaahhhu" path="res://Art/fireboy.png" id="1_5qouh"]
+[ext_resource type="Script" path="res://Characters/fireboy.gd" id="1_oto3k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ks583"]
+size = Vector2(5, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hrvji"]
+atlas = ExtResource("1_5qouh")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4bnk7"]
+atlas = ExtResource("1_5qouh")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dggma"]
+atlas = ExtResource("1_5qouh")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b3xfe"]
+atlas = ExtResource("1_5qouh")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ntkpx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hrvji")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4bnk7")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dggma")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b3xfe")
+}],
+"loop": true,
+"name": &"move",
+"speed": 5.0
+}]
+
+[node name="FireBoy" type="CharacterBody2D"]
+floor_constant_speed = true
+floor_snap_length = 2.0
+script = ExtResource("1_oto3k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, 7.5)
+shape = SubResource("RectangleShape2D_ks583")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_ntkpx")
+animation = &"move"
+frame_progress = 0.441537
