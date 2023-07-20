@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://ckiradx5ih4p8"]
+[gd_scene load_steps=6 format=3 uid="uid://ckiradx5ih4p8"]
 
 [ext_resource type="Texture2D" uid="uid://dnuy0011xv3n7" path="res://Art/tilesets/brick_tiles.png" id="1_4fif6"]
 [ext_resource type="PackedScene" uid="uid://bqfxytn1504jt" path="res://Characters/fireboy.tscn" id="2_6m6qo"]
+[ext_resource type="PackedScene" uid="uid://bls1y0lxei3n5" path="res://Characters/watergirl.tscn" id="3_e8mch"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_n0lge"]
 texture = ExtResource("1_4fif6")
@@ -307,3 +308,6 @@ layer_0/tile_data = PackedInt32Array(7, 196608, 0, 458759, 983040, 1, 458752, 32
 
 [node name="CharacterBody2D" parent="." instance=ExtResource("2_6m6qo")]
 position = Vector2(29, 225)
+
+[node name="WaterGirl" parent="." instance=ExtResource("3_e8mch")]
+position = Vector2(55, 225)

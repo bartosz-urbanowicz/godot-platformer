@@ -1,0 +1,62 @@
+[gd_scene load_steps=9 format=3 uid="uid://bls1y0lxei3n5"]
+
+[ext_resource type="Script" path="res://Characters/watergirl.gd" id="1_uk8ux"]
+[ext_resource type="Texture2D" uid="uid://bxsmr2xkoefsr" path="res://Art/watergirl.png" id="2_scifk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ks583"]
+size = Vector2(5, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cptnf"]
+atlas = ExtResource("2_scifk")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kh584"]
+atlas = ExtResource("2_scifk")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bqgco"]
+atlas = ExtResource("2_scifk")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k3hoh"]
+atlas = ExtResource("2_scifk")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ntkpx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cptnf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kh584")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bqgco")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k3hoh")
+}],
+"loop": true,
+"name": &"move",
+"speed": 5.0
+}]
+
+[node name="WaterGirl" type="CharacterBody2D"]
+floor_constant_speed = true
+floor_snap_length = 2.0
+script = ExtResource("1_uk8ux")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, 7.5)
+shape = SubResource("RectangleShape2D_ks583")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_ntkpx")
+animation = &"move"
+frame_progress = 0.52901
