@@ -1,7 +1,8 @@
-[gd_scene load_steps=9 format=3 uid="uid://bls1y0lxei3n5"]
+[gd_scene load_steps=11 format=3 uid="uid://bls1y0lxei3n5"]
 
 [ext_resource type="Script" path="res://Characters/watergirl.gd" id="1_uk8ux"]
 [ext_resource type="Texture2D" uid="uid://bxsmr2xkoefsr" path="res://Art/watergirl.png" id="2_scifk"]
+[ext_resource type="Script" path="res://Characters/hazard_detector.gd" id="3_q5bfh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ks583"]
 size = Vector2(5, 15)
@@ -47,7 +48,11 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1fo3a"]
+size = Vector2(5, 15)
+
 [node name="WaterGirl" type="CharacterBody2D"]
+collision_layer = 2
 floor_constant_speed = true
 floor_snap_length = 2.0
 script = ExtResource("1_uk8ux")
@@ -58,5 +63,15 @@ shape = SubResource("RectangleShape2D_ks583")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_ntkpx")
-animation = &"move"
-frame_progress = 0.52901
+animation = &"idle"
+frame_progress = 0.252609
+
+[node name="HazardDetector" type="Area2D" parent="."]
+collision_mask = 16
+script = ExtResource("3_q5bfh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HazardDetector"]
+position = Vector2(0.5, 7.5)
+shape = SubResource("RectangleShape2D_1fo3a")
+
+[connection signal="do_damage" from="HazardDetector" to="." method="_on_hazard_detector_do_damage"]

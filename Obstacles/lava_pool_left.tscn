@@ -1,0 +1,55 @@
+[gd_scene load_steps=6 format=3 uid="uid://mg2hph0k2dsw"]
+
+[ext_resource type="Texture2D" uid="uid://ct5gu1i3ew745" path="res://Art/lava_left.png" id="1_v013l"]
+
+[sub_resource type="GDScript" id="GDScript_xfvkj"]
+script/source = "extends Area2D
+
+@onready var animated_sprite_2d = $AnimatedSprite2D
+@onready var fire_boy = get_parent().get_node(\"FireBoy\")
+
+func _ready():
+	animated_sprite_2d.play(\"default\")
+
+func _process(delta):
+	pass
+
+
+"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ic0a5"]
+atlas = ExtResource("1_v013l")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qp2v7"]
+atlas = ExtResource("1_v013l")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_arcos"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ic0a5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qp2v7")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[node name="LavaPoolLeft" type="Area2D"]
+collision_layer = 16
+collision_mask = 0
+script = SubResource("GDScript_xfvkj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_arcos")
+autoplay = "default"
+frame_progress = 0.581853
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="."]
+position = Vector2(12.2, 4.2)
+scale = Vector2(0.96875, 0.96875)
+polygon = PackedVector2Array(3.92258, -4.33548, 3.92258, 3.92258, -4.33548, -4.33548)

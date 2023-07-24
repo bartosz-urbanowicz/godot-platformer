@@ -1,8 +1,17 @@
-[gd_scene load_steps=6 format=3 uid="uid://ckiradx5ih4p8"]
+[gd_scene load_steps=15 format=3 uid="uid://ckiradx5ih4p8"]
 
 [ext_resource type="Texture2D" uid="uid://dnuy0011xv3n7" path="res://Art/tilesets/brick_tiles.png" id="1_4fif6"]
 [ext_resource type="PackedScene" uid="uid://bqfxytn1504jt" path="res://Characters/fireboy.tscn" id="2_6m6qo"]
 [ext_resource type="PackedScene" uid="uid://bls1y0lxei3n5" path="res://Characters/watergirl.tscn" id="3_e8mch"]
+[ext_resource type="PackedScene" uid="uid://dmnvyd07dt26q" path="res://Obstacles/water_pool_middle.tscn" id="4_dttud"]
+[ext_resource type="PackedScene" uid="uid://bj548bdfm7aly" path="res://Obstacles/water_pool_left.tscn" id="5_vcigm"]
+[ext_resource type="PackedScene" uid="uid://d0tqqj051whq" path="res://Obstacles/water_pool_right.tscn" id="6_m64aa"]
+[ext_resource type="PackedScene" uid="uid://mg2hph0k2dsw" path="res://Obstacles/lava_pool_left.tscn" id="7_80q0m"]
+[ext_resource type="PackedScene" uid="uid://t4bm0uyh2ibm" path="res://Obstacles/lava_pool_right.tscn" id="8_k32uc"]
+[ext_resource type="PackedScene" uid="uid://dqol0x0jgkb1e" path="res://Obstacles/lava_pool_middle.tscn" id="9_r0oom"]
+[ext_resource type="PackedScene" uid="uid://bwhkyegx2emn1" path="res://Obstacles/acid_pool_left.tscn" id="10_4m8c1"]
+[ext_resource type="PackedScene" uid="uid://ydf20gfxm7gm" path="res://Obstacles/acid_pool_middle.tscn" id="11_fccny"]
+[ext_resource type="PackedScene" uid="uid://ou7ccunte2av" path="res://Obstacles/acid_pool_right.tscn" id="12_lie7l"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_n0lge"]
 texture = ExtResource("1_4fif6")
@@ -293,10 +302,47 @@ texture_region_size = Vector2i(32, 32)
 12:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 12:0/0/physics_layer_0/angular_velocity = 0.0
 12:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, 0, 16, 0, 0.5, -16, 0)
+8:2/0 = 0
+8:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+8:2/0/physics_layer_0/angular_velocity = 0.0
+8:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 0, 7.5, 0, 16, 8.5, 16, 16, -16, 16)
+9:2/0 = 0
+9:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+9:2/0/physics_layer_0/angular_velocity = 0.0
+9:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 8.5, 16, 8.5, 16, 16, -16, 16)
+10:2/0 = 0
+10:2/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+10:2/0/physics_layer_0/angular_velocity = 0.0
+10:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(16, 0, -7.5, 0, -16, 8.5, -16, 16, 16, 16)
+10:1/0 = 0
+10:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+10:1/0/physics_layer_0/angular_velocity = 0.0
+10:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(16, -16, -7, -16, -16, -7, -16, 0, 16, 0)
+10:0/0 = 0
+10:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+10:0/0/physics_layer_0/angular_velocity = 0.0
+10:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(16, 0, -7.5, 0, -16, 8.5, -16, 16, 16, 16)
+9:0/0 = 0
+9:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+9:0/0/physics_layer_0/angular_velocity = 0.0
+9:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 8.5, 16, 8.5, 16, 16, -16, 16)
+9:1/0 = 0
+9:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+9:1/0/physics_layer_0/angular_velocity = 0.0
+9:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(16, -8, -16, -8, -16, 0, 16, 0)
+8:1/0 = 0
+8:1/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+8:1/0/physics_layer_0/angular_velocity = 0.0
+8:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 7, -16, 16, -7, 16, 0, -16, 0)
+8:0/0 = 0
+8:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+8:0/0/physics_layer_0/angular_velocity = 0.0
+8:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 0, 7.5, 0, 16, 8.5, 16, 16, -16, 16)
 
 [sub_resource type="TileSet" id="TileSet_shkos"]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 0
 sources/0 = SubResource("TileSetAtlasSource_n0lge")
 
 [node name="Level" type="Node2D"]
@@ -304,10 +350,37 @@ sources/0 = SubResource("TileSetAtlasSource_n0lge")
 [node name="TileMap" type="TileMap" parent="."]
 tile_set = SubResource("TileSet_shkos")
 format = 2
-layer_0/tile_data = PackedInt32Array(7, 196608, 0, 458759, 983040, 1, 458752, 327680, 4, 0, 262144, 0, 1, 65536, 2, 2, 65536, 2, 3, 65536, 2, 4, 65536, 6, 5, 65536, 2, 6, 65536, 2, 65543, 0, 1, 131079, 786432, 0, 196615, 983040, 0, 262151, 0, 1, 327687, 0, 1, 393223, 0, 1, 65536, 131072, 1, 131072, 917504, 0, 196608, 131072, 1, 262144, 131072, 1, 327680, 917504, 0, 393216, 131072, 1, 458753, 65536, 0, 458754, 65536, 0, 458755, 65536, 0, 458756, 65536, 0, 458757, 65536, 0, 458758, 65536, 0, 393217, 458752, 2, 327681, 262144, 3, 262145, 458752, 2, 196609, 458752, 2, 131073, 262144, 2, 65537, 458752, 2, 65538, 458752, 2, 131074, 458752, 2, 196610, 196608, 2, 262146, 458752, 2, 327682, 262144, 3, 393218, 458752, 2, 393219, 458752, 2, 327683, 262144, 3, 262147, 458752, 2, 196611, 262144, 3, 131075, 327680, 1, 65539, 458752, 2, 65540, 458752, 2, 131076, 65536, 3, 196612, 262144, 3, 262148, 458752, 2, 327684, 262144, 3, 393220, 458752, 2, 393221, 458752, 2, 327685, 262144, 3, 262149, 458752, 2, 196613, 262144, 3, 131077, 65536, 3, 65541, 458752, 2, 65542, 458752, 2, 131078, 65536, 3, 196614, 262144, 3, 262150, 458752, 2, 327686, 262144, 2, 393222, 458752, 2)
+layer_0/tile_data = PackedInt32Array(458752, 131072, 1, 0, 262144, 0, 1, 65536, 2, 2, 65536, 2, 3, 65536, 2, 4, 65536, 6, 5, 65536, 2, 6, 65536, 2, 65536, 131072, 1, 131072, 131072, 1, 196608, 131072, 1, 262144, 131072, 1, 327680, 131072, 1, 393216, 131072, 1, 655360, 131072, 1, 589824, 131072, 1, 524288, 917504, 0, 720896, 327680, 0, 720907, 458752, 3, 720906, 65536, 0, 720905, 655360, 0, 720904, 589824, 0, 720903, 524288, 0, 720902, 655360, 0, 720901, 589824, 0, 720900, 524288, 0, 720899, 65536, 0, 720898, 65536, 0, 720897, 65536, 0, 655371, 786432, 0, 589835, 0, 1, 524299, 0, 1, 458763, 0, 1, 393227, 0, 1, 327691, 0, 1, 262155, 0, 1, 196619, 0, 1, 131083, 0, 1, 65547, 0, 1, 11, 196608, 0, 7, 65536, 2, 8, 65536, 2, 9, 65536, 2, 10, 65536, 2, 524297, 262144, 2, 524296, 262144, 3, 524295, 655360, 2, 524294, 589824, 2, 524293, 524288, 2, 524292, 262144, 3, 524291, 262144, 3, 524290, 262144, 3, 524289, 262144, 3, 655370, 327680, 1, 655369, 458752, 2, 655368, 458752, 2, 655367, 458752, 2, 655366, 458752, 2, 655365, 458752, 2, 655364, 458752, 2, 655363, 458752, 2, 655362, 458752, 2, 655361, 458752, 2, 589825, 458752, 2, 589826, 458752, 2, 589827, 458752, 2, 589828, 458752, 2, 589829, 458752, 2, 589830, 458752, 2, 589831, 458752, 2, 589832, 458752, 2, 589833, 458752, 2, 589834, 458752, 2, 524298, 458752, 2, 458762, 458752, 2, 393226, 458752, 2, 327690, 458752, 2, 262154, 458752, 2, 393225, 458752, 2, 458761, 458752, 2, 458760, 458752, 2, 458759, 458752, 2, 458758, 458752, 2, 458757, 458752, 2, 458756, 458752, 2, 458755, 458752, 2, 458754, 458752, 2, 458753, 458752, 2, 393217, 458752, 2, 327681, 458752, 2, 262145, 458752, 2, 196609, 458752, 2, 131073, 458752, 2, 65537, 458752, 2, 65538, 458752, 2, 65539, 458752, 2, 65540, 458752, 2, 65541, 458752, 2, 65542, 458752, 2, 65543, 458752, 2, 65544, 458752, 2, 65545, 458752, 2, 65546, 458752, 2, 131082, 458752, 2, 196618, 458752, 2, 196617, 458752, 2, 131081, 458752, 2, 262153, 458752, 2, 327688, 458752, 2, 393224, 458752, 2, 327689, 458752, 2, 262152, 458752, 2, 393223, 458752, 2, 327687, 458752, 2, 262151, 458752, 2, 327686, 458752, 2, 393222, 458752, 2, 393221, 458752, 2, 262150, 458752, 2, 196615, 458752, 2, 131080, 458752, 2, 196614, 458752, 2, 131079, 458752, 2, 196616, 458752, 2, 196613, 458752, 2, 131078, 458752, 2, 131077, 458752, 2, 262149, 458752, 2, 262148, 458752, 2, 327684, 458752, 2, 327685, 458752, 2, 393220, 458752, 2, 393219, 458752, 2, 327683, 458752, 2, 393218, 458752, 2, 327682, 458752, 2, 262147, 458752, 2, 196612, 458752, 2, 131076, 458752, 2, 131075, 458752, 2, 196611, 458752, 2, 196610, 458752, 2, 131074, 458752, 2, 262146, 458752, 2)
 
-[node name="CharacterBody2D" parent="." instance=ExtResource("2_6m6qo")]
-position = Vector2(29, 225)
+[node name="FireBoy" parent="." instance=ExtResource("2_6m6qo")]
+position = Vector2(31, 353)
 
 [node name="WaterGirl" parent="." instance=ExtResource("3_e8mch")]
-position = Vector2(55, 225)
+position = Vector2(55, 353)
+
+[node name="WaterPoolRight" parent="." instance=ExtResource("6_m64aa")]
+position = Vector2(208, 368)
+
+[node name="WaterPoolMiddle" parent="." instance=ExtResource("4_dttud")]
+position = Vector2(176, 368)
+
+[node name="WaterPoolLeft" parent="." instance=ExtResource("5_vcigm")]
+position = Vector2(144, 368)
+
+[node name="LavaPoolLeft" parent="." instance=ExtResource("7_80q0m")]
+position = Vector2(240, 368)
+
+[node name="LavaPoolRight" parent="." instance=ExtResource("8_k32uc")]
+position = Vector2(304, 368)
+
+[node name="LavaPoolRight2" parent="." instance=ExtResource("9_r0oom")]
+position = Vector2(272, 368)
+
+[node name="AcidPoolLeft" parent="." instance=ExtResource("10_4m8c1")]
+position = Vector2(176, 272)
+
+[node name="AcidPoolMiddle" parent="." instance=ExtResource("11_fccny")]
+position = Vector2(208, 272)
+
+[node name="AcidPoolRight" parent="." instance=ExtResource("12_lie7l")]
+position = Vector2(240, 272)

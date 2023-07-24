@@ -1,7 +1,8 @@
-[gd_scene load_steps=9 format=3 uid="uid://bqfxytn1504jt"]
+[gd_scene load_steps=11 format=3 uid="uid://bqfxytn1504jt"]
 
 [ext_resource type="Texture2D" uid="uid://dv5p16kaahhhu" path="res://Art/fireboy.png" id="1_5qouh"]
 [ext_resource type="Script" path="res://Characters/fireboy.gd" id="1_oto3k"]
+[ext_resource type="Script" path="res://Characters/hazard_detector.gd" id="3_thwho"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ks583"]
 size = Vector2(5, 15)
@@ -47,7 +48,11 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oe6rt"]
+size = Vector2(5, 15)
+
 [node name="FireBoy" type="CharacterBody2D"]
+collision_layer = 2
 floor_constant_speed = true
 floor_snap_length = 2.0
 script = ExtResource("1_oto3k")
@@ -58,5 +63,14 @@ shape = SubResource("RectangleShape2D_ks583")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_ntkpx")
-animation = &"move"
-frame_progress = 0.441537
+animation = &"idle"
+
+[node name="HazardDetector" type="Area2D" parent="."]
+collision_mask = 8
+script = ExtResource("3_thwho")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HazardDetector"]
+position = Vector2(0.5, 7.5)
+shape = SubResource("RectangleShape2D_oe6rt")
+
+[connection signal="do_damage" from="HazardDetector" to="." method="_on_hazard_detector_do_damage"]

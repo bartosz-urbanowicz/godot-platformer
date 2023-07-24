@@ -10,6 +10,7 @@ const JUMP_VELOCITY = -300.0
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 
 @onready var animated_sprite_2d = $AnimatedSprite2D
+@onready var liczba = 0
 
 func _physics_process(delta):
 	apply_gravity(delta)
@@ -46,3 +47,10 @@ func update_animations(direction):
 		animated_sprite_2d.play("move")
 	else:
 		animated_sprite_2d.play("idle")
+
+func do_damage():
+	print("watergirl hurt", liczba)
+	liczba = liczba + 1
+
+func _on_hazard_detector_do_damage():
+	do_damage()
