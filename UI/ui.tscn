@@ -1,0 +1,37 @@
+[gd_scene load_steps=4 format=3 uid="uid://b033u4lm6g3x"]
+
+[ext_resource type="Script" path="res://UI/FireBoyHP.gd" id="1_8eicb"]
+[ext_resource type="Texture2D" uid="uid://dgtnmx165awq" path="res://Art/fire_hp.png" id="2_a6f6r"]
+[ext_resource type="Texture2D" uid="uid://cbqvh78a8un7e" path="res://Art/water_hp.png" id="3_eqdrs"]
+
+[node name="UI" type="CanvasLayer"]
+
+[node name="FireBoyHP" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_8eicb")
+
+[node name="Icons" type="TextureRect" parent="FireBoyHP"]
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+texture = ExtResource("2_a6f6r")
+stretch_mode = 1
+
+[node name="WaterGirlHP" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_8eicb")
+
+[node name="Icons" type="TextureRect" parent="WaterGirlHP"]
+layout_mode = 0
+offset_left = 369.0
+offset_top = 1.0
+offset_right = 385.0
+offset_bottom = 17.0
+texture = ExtResource("3_eqdrs")
+stretch_mode = 1

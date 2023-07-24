@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+signal hp_changed(new_hp)
 
 const MAX_SPEED = 100.0
 const ACCELERATION = 800.0
@@ -8,16 +9,22 @@ const JUMP_VELOCITY = -300.0
 
 # Get the gravity from the project settings to be synced with RigidBody nodes.
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
+var i_frames = 0
+var hp = 3
 
 @onready var animated_sprite_2d = $AnimatedSprite2D
-@onready var liczba = 0
 
+func _ready():
+	connect("hp_changed", get_parent().get_node("UI/FireBoyHP").on_player_hp_changed)
+	emit_signal("hp_changed", hp)
+	
 func _physics_process(delta):
 	apply_gravity(delta)
 	handle_jump()
 	var direction = Input.get_axis("fb_left", "fb_right")
 	handle_movement(direction, delta)
 	update_animations(direction)
+	update_i_frames()
 	move_and_slide()
 	
 func apply_gravity(delta):
@@ -47,10 +54,24 @@ func update_animations(direction):
 		animated_sprite_2d.play("move")
 	else:
 		animated_sprite_2d.play("idle")
-		
-func do_damage():
-	print("fireboy hurt", liczba)
-	liczba = liczba + 1
+
+func update_i_frames():
+	if i_frames > 0:
+		i_frames = i_frames - 1
+
+func take_damage(dmg):
+	if i_frames == 0:
+		set_hp(hp - dmg)
+		i_frames = 30
+
+func set_hp(new_hp):
+	emit_signal("hp_changed", new_hp)
+	hp = new_hp
+	if hp <= 0:
+		die()
+	
+func die():
+	queue_free()
 
 func _on_hazard_detector_do_damage():
-	do_damage()
+	take_damage(1)
